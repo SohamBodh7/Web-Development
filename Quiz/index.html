@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Show Presentation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="quiz-container">
+        <div id="game-ui">
+            <div id="score-counter">Score: 0</div>
+            <button id="lifeline-btn">50:50</button>
+        </div>
+
+        <div id="start-screen" class="slide active">
+            <h1>Quiz Show!</h1>
+            <p>Test your knowledge in a series of fun and challenging questions. Ready to play?</p>
+            <button id="start-btn" class="action-btn">Start Quiz</button>
+        </div>
+
+        <div id="question-screen" class="slide">
+            <div id="question-header">
+                <span id="question-number"></span>
+            </div>
+            <h2 id="question-text"></h2>
+            <div id="question-content">
+                </div>
+            <div id="options-container" class="options-container">
+                </div>
+        </div>
+
+        <div id="end-screen" class="slide">
+            <h2>Quiz Complete!</h2>
+            <p>Your Final Score Is:</p>
+            <div id="final-score">0</div>
+            <p id="final-message"></p>
+            <button id="restart-btn" class="action-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

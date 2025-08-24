@@ -1,0 +1,46 @@
+body{
+            font-family: Arial, sans-sherif;
+            background-color: #f4f4f4;
+            margin: 20px;
+        }
+        form { 
+            max-width: 600px; 
+            margin: auto; 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        label { 
+            display: block; 
+            margin-top: 15px; 
+            font-weight: bold; 
+        }
+        input[type="text"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box; /* Important for padding not to affect width */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .inline-group { 
+            margin-top: 10px; 
+        }
+        .inline-group label { 
+            display: inline-block; 
+            font-weight: normal; 
+            margin-right: 15px; 
+        }
+        button, input[type="submit"], input[type="reset"] {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-right: 10px;
+        }
+        input[type="reset"] { background-color: #6c757d; }
+        button:hover, input[type="submit"]:hover, input[type="reset"]:hover { opacity: 0.9; }

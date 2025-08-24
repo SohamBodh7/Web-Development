@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Bootcamp Registration</title>
+</head>
+<body>
+    <link rel="stylesheet" href="style.css">
+    <h2>Student Registration Form</h2>
+    <p>Sign Up for our next coding bootcamp cohort!</p>
+
+    <form action="thankyou.html" method="post">
+        <label for="fullName">Full Name:</label>
+        <input type="text" name="fullName" id="fullName" placeholder="Enter your full name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" placeholder="you@example.com" required>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" placeholder="password" required>
+
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="confirmPassword" name="confirmPassword" id="confirmPassword">
+
+        <input type="hidden" id="referral" name="referral" value="webdev2025">
+
+        <div class="inline-group">
+            <label>Gender:</label>
+            <input type="radio" name="gender" id="male" value="male">
+            <label for="male">Male</label>
+            <input type="radio" name="gender" id="female" value="female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label>
+        </div>
+
+        <div class="inline-group">
+            <label>Skills:</label>
+            <input type="checkbox" id="html" name="skills" value="html">
+            <label for="html">HTML</label>
+            <input type="checkbox" id="css" name="skills" value="css">
+            <label for="css">CSS</label>
+            <input type="checkbox" id="javascript" name="skills" value="javascript">
+            <label for="javascript">JavaScript</label>
+            <input type="checkbox" id="python" name="skills" value="python">
+            <label for="python">Python</label>
+        </div>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob">
+
+        <label for="course">Select a course:</label>
+        <select name="course" id="course">
+            <option value="">--Please choose an option--</option>
+            <option value="fullstack">Full-Stack Web Development</option>
+            <option value="datascience">Data Science</option>
+            <option value="uiux">UI/UX Design</option>
+        </select>
+
+        <label for="profilePic">Profile Picture:</label>
+        <input type="file" name="profilePic" id="profilePic">
+
+        <label for="bio">Short Bio:</label>
+        <textarea name="bio" id="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear Form">
+    </form>
+</body>
+</html>

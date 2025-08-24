@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - Thank You!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .thank-you-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .thank-you-title {
+            color: #28a745;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .thank-you-message {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .next-steps {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .next-steps h3 {
+            color: #007BFF;
+            margin-top: 0;
+        }
+        
+        .next-steps ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .next-steps li {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .home-button {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .home-button:hover {
+            background-color: #0056b3;
+            opacity: 0.9;
+        }
+        
+        .registration-details {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="thank-you-container">
+        <div class="success-icon">✓</div>
+        <h1 class="thank-you-title">Registration Successful!</h1>
+        <p class="thank-you-message">
+            Thank you for registering for our coding bootcamp! We've received your application and 
+            our team will review it shortly. You'll receive a confirmation email with next steps 
+            within 24-48 hours.
+        </p>
+        
+        <div class="next-steps">
+            <h3>What happens next?</h3>
+            <ul>
+                <li>You'll receive a confirmation email with your login credentials</li>
+                <li>Access to our pre-bootcamp preparation materials</li>
+                <li>Invitation to our exclusive Discord community</li>
+                <li>Schedule for your orientation session</li>
+                <li>Payment and financing options (if applicable)</li>
+            </ul>
+        </div>
+        
+        <div class="registration-details">
+            <strong>Registration ID:</strong> <span id="regId">BOOT-2024-<?php echo rand(1000, 9999); ?></span><br>
+            <strong>Date:</strong> <span id="currentDate"></span>
+        </div>
+        
+        <a href="form.html" class="home-button">Register Another Student</a>
+    </div>
+
+    <script>
+        // Display current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+        
+        // Generate a simple registration ID (in real app, this would come from server)
+        const regId = 'BOOT-2024-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('regId').textContent = regId;
+    </script>
+</body>
+</html>

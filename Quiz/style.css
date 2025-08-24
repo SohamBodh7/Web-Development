@@ -1,0 +1,310 @@
+/* A modern, game-show inspired design system*/
+:root{
+    --primary-color: #100e17;
+    --secondary-color: #1c1a29;
+    --accent-color: #00aaff;
+    --text-color: #f0f0f0;
+    --light-text:#a0a0b0;
+    --correct-color:#28a745;
+    --incorrect-color:#dc3545;
+    --lifeline-color:#ffc107;
+    --border-radius: 12px;
+    --font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Base & Layout*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: var(--font-family);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+#quiz-container{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    max-height: 800px;
+    background-color: var(--secondary-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Slides & Transition */
+.slide{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.98);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out, visibility 0.4s;
+}
+
+.slide.active{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* In-Game UI (Score, Lifeline) */
+#game-ui{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 100;
+}
+
+#score-counter{
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 16px;
+    border-radius: var(--border-radius);
+}
+
+#lifeline-btn{
+    background-color: var(--lifeline-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#lifeline-btn:hover:not(:disabled){
+    background-color: #ffd54f;
+    transform: scale(1.05);
+}
+
+#lifeline-btn:disabled{
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Screen Specific Styles */
+
+.slide h1, .slide h2{
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+#start-screen h1{
+    font-size: 3.5rem;
+    color: var(--accent-color);
+}
+
+#start-screen p, #end-screen p{
+    font-size: 1.2rem;
+    color: var(--light-text);
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.action-btn{
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    background-color: var(--accent-color);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.action-btn:hover{
+    background-color: #0088cc;
+    transform: translateY(-3px);
+}
+
+/* Question Screen Elements */
+#question-header{
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    font-size: 1.1rem;
+    color: var(--light-text);
+}
+
+#question-text{
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    max-width: 90%;
+}
+
+#question-content{
+    margin-bottom: 30px;
+}
+
+#question-content pre{
+    background-color: #000;
+    color: #f8f8f2;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    text-align: left;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    max-width: 600px;
+}
+
+.options-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    max-width: 800px;
+}
+
+#question-content img {
+    max-width: 300px;
+    max-height: 250px;
+    border-radius: 12px;
+    object-fit: contain;
+    background-color: #fff;
+    padding: 10px;
+}
+
+.options-container.true-false{
+    grid-template-columns: 1fr;
+    max-width: 400px;
+}
+
+.option-btn{
+    background: var(--secondary-bg);
+    border: 2px solid var(--accent-color);
+    color: var(--text-color);
+    padding: 18px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.option-btn:not(:disabled):hover{
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+    transform: translateY(-2px);
+}
+
+.option-btn:disables{
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.option-btn.correct{
+    background-color: var(--correct-color);
+    border-color: var(--correct-color);
+    color: #ff0000;
+    transform: scale(1.05);
+}
+
+.option-btn.incorrect{
+    background-color: var(--incorrect-color);
+    border-color: var(--incorrect-color);
+    color: #fff;
+}
+
+.option-btn.faded{
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* End Screen */
+#end-screen h2{
+    font-size: 3rem;
+    color: var(--accent-color);
+}
+
+#final-score{
+    font-size: 6rem;
+    font-weight: 700;
+    color: var(--lifeline-color);
+    margin: 10px 0;
+    animation: score-pop 0.8s ease-out forwards;
+}
+
+@keyframes score-pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#final-message{
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #quiz-container{
+        border-radius: 0;
+        height: 100vh;
+        max-height: 100vh;
+    }
+
+    .slide{
+        padding: 20px;
+    }
+
+    #start-screen h1, #end-screen h2{
+        font-size: 2.5rem;
+    }
+
+    #question-text{
+        font-size: 1.5rem;
+    }
+
+    .options-container{
+        grid-template-columns: 1fr;
+    }
+
+    .option-btn{
+        font-size: 1rem;
+        padding: 15px;
+    }
+
+    #final-score{
+        font-size: 5rem;
+    }
+}
+
+
+
+

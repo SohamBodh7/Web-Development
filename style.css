@@ -1,0 +1,62 @@
+body{
+    color: #ff0000; /* red color code*/
+    color: #0000ff; /* blue color code*/
+    color: #00ff00; /* green color code*/
+    color: #1877f2; /* Facebook blue */
+    background-color: #f0f2f5; /* Facebook light background */
+    background-image: linear-gradient(to right, #1877f2, #42b72a); /* Facebook gradient */
+    background-repeat:  no-repeat; ;
+    background-size: cover;
+     
+}
+
+/*rgb(255, 0, 0);  red color code*/
+/*rgb(0, 0, 255);  blue color code*/
+/*rgb(0, 255, 0);  green color code*/
+
+/*h = hue
+s = saturation
+l = light*/
+
+p{
+    border: 2px solid #ff0000; /* red border */
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+div{
+    width: 200px; /* content box is 200px all side */
+    padding: 20px; /* padding is 20px all side around the content*/
+    border: 5px solid #0000ff; /* blue border 5 pixel thickness */
+    margin: 30px; /* margin is 30px all side  and distance between two content*/
+}
+
+body{
+    font-family:'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: underline;
+    text-align: justify;
+    line-height: normal;
+}
+
+a:link {
+    color: #1877f2; /* Facebook link color */
+    text-decoration: underline; /* no underline for links */
+
+}
+a:visited {
+    color: #42b72a; /* Facebook visited link color */
+}
+a:hover {
+    color: #1877f2; /* Facebook hover link color */
+}
+a:active {
+    color: #42b72a; /* Facebook active link color */
+}
+
+ul{
+    list-style-type: none; /* no bullet points */
+    display: none; /* hide the list */
+    gap: 15px; /* space between items */
+}
